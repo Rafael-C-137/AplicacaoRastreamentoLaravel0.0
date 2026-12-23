@@ -1,11 +1,26 @@
 # Aplicação de Rastreamento de Fretes
 
-Projeto de estudos (curso TreinaWeb — Laravel Pro) de rastreamento de fretes,
-finalizado e mantido como **referência de API REST em Laravel**: cadastro de
-clientes, fretes e etapas, API completa com validação e testes automatizados,
-tela pública de rastreamento/histórico e painel administrativo com Filament.
+Aplicação web de rastreamento de fretes construída com **Laravel** e
+**Filament**, mantida como projeto de estudos e **referência de API REST**:
+cadastro de clientes, fretes e etapas de entrega, tela pública de
+rastreamento por código e histórico por telefone, painel administrativo e
+testes automatizados cobrindo a API e as telas públicas.
 
-O que ele demonstra:
+## Telas do projeto
+
+![Tela inicial de rastreamento](docs/screenshots/home-rastreamento.png)
+*Tela inicial: consulta por código de rastreamento ou histórico pelo telefone do cliente.*
+
+![Resultado do rastreamento](docs/screenshots/rastreamento-publico.png)
+*Rastreamento público: status atual com cor por estado e etapas do frete.*
+
+![Painel administrativo — lista de fretes](docs/screenshots/painel-lista-fretes.png)
+*Painel Filament: fretes com status colorido, contagem de etapas e busca.*
+
+![Painel administrativo — edição de frete e etapas](docs/screenshots/painel-editar-frete-etapas.png)
+*Edição do frete com a relação de etapas: criar uma etapa atualiza o status.*
+
+## O que o projeto demonstra
 
 - **API REST** com `apiResource` (CRUD completo), Form Requests de validação,
   respostas JSON padronizadas (`{message, data}`), paginação e códigos HTTP
@@ -19,25 +34,21 @@ O que ele demonstra:
   CRUD, validação, 404, paginação, rastreamento e telas públicas.
 - **Ambiente reproduzível** com Docker e coleção Postman pronta para importar.
 
-## Stack (versões da aula)
+## Stack
 
 | Item | Versão |
 |---|---|
-| PHP | ^8.2 (container usa 8.2) |
+| PHP | ^8.2 (container usa 8.3, com extensão `intl`) |
 | Laravel | ^11.31 (instalado: 11.57.2) |
 | Filament | ^3.2 (instalado: 3.3.62) |
 | Vite / Tailwind CSS | ^6.0 / ^3.4.13 |
 | Banco | SQLite |
 | Locale | pt_BR · America/Sao_Paulo |
 
-> O projeto estava em Laravel 12 + Filament 5.6 e travou por incompatibilidade
-> com a aula (gravada em Laravel 11 + Filament 3). A primeira fase alinhou as
-> versões às da aula sobre o código existente; os upgrades (Laravel 12,
-> Filament 4/5) serão feitos depois, um por vez, com testes.
->
 > ⚠️ Laravel 11 está fora de suporte e o Composer aponta advisories de
 > segurança nessa linha (`policy.advisories.block=false` foi necessário para
-> instalar). Não usar em produção sem fazer o upgrade.
+> instalar). É um projeto de estudos: não usar em produção sem fazer o
+> upgrade (Laravel 12, depois Filament 4/5), um passo por vez, com testes.
 
 ## Como rodar
 
@@ -54,6 +65,10 @@ docker compose exec app npm install && docker compose exec app npm run build
 ```
 
 App em http://localhost:8000 · Painel em http://localhost:8000/admin
+
+Para parar: `docker compose stop`. Mudança só de código PHP/Blade não exige
+rebuild — basta atualizar os arquivos; rebuild
+(`docker compose up -d --build`) só quando o `Dockerfile` muda.
 
 ### Sem Docker (PHP 8.2+, Composer, Node)
 
@@ -127,7 +142,8 @@ curl http://localhost:8000/api/rastreamento/DEMO1234
 ## Painel administrativo
 
 Filament 3 em `/admin`, com Resources de **Clientes**, **Fretes** (com relação
-de etapas) e **Etapas**.
+de etapas — criar etapa atualiza o status do frete) e **Etapas**, filtro por
+status, badges coloridos e contadores.
 
 ## Testes
 
@@ -153,8 +169,10 @@ status e bloqueio pós-entrega; rastreamento por código/404; telas públicas
 ## Próximos passos
 
 1. Upgrade gradual e testado: Laravel 11 → 12, depois Filament 3 → 4 → 5.
-2. Autenticação na API (ex.: Sanctum) antes de expor publicamente.
-3. Publicar uma demo (deploy) e linkar aqui, com o painel em modo leitura.
+2. Campo de novo status também no menu Etapas do painel.
+3. Remover a marca do topo das telas públicas e identidade visual própria.
+4. Autenticação na API (ex.: Sanctum) antes de expor publicamente.
+5. Publicar uma demo (deploy) e linkar aqui, com o painel em modo leitura.
 
 ## Padrão de commits
 
