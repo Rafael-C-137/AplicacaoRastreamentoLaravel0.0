@@ -26,7 +26,7 @@ class EtapasRelationManager extends RelationManager
             ->columns([Tables\Columns\TextColumn::make('descricao')->label('Descrição'),
                 Tables\Columns\TextColumn::make('created_at')->dateTime('d/m/Y H:i')])
             ->headerActions([Tables\Actions\CreateAction::make()
-                ->mutateFormDataBeforeCreate(function (array $data): array {
+                ->mutateDataBeforeCreate(function (array $data): array {
                     $this->novoStatus = $data['tipo_etapa'] ?? null;
                     unset($data['tipo_etapa']);
                     return $data;
