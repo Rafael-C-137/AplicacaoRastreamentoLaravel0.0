@@ -1,0 +1,193 @@
+{
+  "info": {
+    "name": "Rastreamento de Fretes - API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Olá",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/ola",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "ola"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar cliente",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "clientes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Ana Silva\",\n  \"telefone\": \"15999990003\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar clientes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/clientes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "clientes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar frete",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/fretes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "fretes"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"origem\": \"Sorocaba - SP\",\n  \"destino\": \"São Paulo - SP\",\n  \"remetente_id\": 1,\n  \"destinatario_id\": 2\n}"
+        }
+      }
+    },
+    {
+      "name": "Listar fretes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/fretes",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "fretes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Adicionar etapa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/etapas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "etapas"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"frete_id\": 1,\n  \"descricao\": \"Saiu para entrega\",\n  \"tipo_etapa\": \"SAIU_PARA_ENTREGA\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Rastrear por código",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/rastreamento/DEMO1234",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "rastreamento",
+            "DEMO1234"
+          ]
+        }
+      }
+    }
+  ]
+}
