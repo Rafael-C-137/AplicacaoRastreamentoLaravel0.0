@@ -59,4 +59,47 @@ class ApiRastreamentoTest extends TestCase
         $this->get('/')->assertOk();
         $this->get('/admin/login')->assertOk();
     }
+
+    public function test_crud_completo_frete_e_etapa(): void
+    {
+        $frete = \App\Models\Frete::factory()->create();
+        $this->getJson("/api/fretes/{$frete->id}")->assertOk()->assertJsonPath('data.id', $frete->id);
+        $this->patchJson("/api/fretes/{$frete->id}", ['destino' => 'São Paulo'])
+            ->assertOk()->assertJsonPath('data.destino', 'São Paulo');
+        $etapa = \App\Models\Etapa::factory()->create(['frete_id' => $frete->id]);
+        $this->getJson("/api/etapas/{$etapa->id}")->assertOk();
+        $this->patchJson("/api/etapas/{$etapa->id}", ['descricao' => 'Chegou ao centro de distribuição'])
+            ->assertOk()->assertJsonPath('data.descricao', 'Chegou ao centro de distribuição');
+        $this->deleteJson("/api/etapas/{$etapa->id}")->assertOk();
+        $this->deleteJson("/api/fretes/{$frete->id}")->assertOk();
+        $this->assertDatabaseMissing('fretes', ['id' => $frete->id]);
+    }
+    public function test_validacao_frete_e_etapa(): void
+    {
+        $this->postJson('/api/fretes', ['origem' => 'Sorocaba'])->assertUnprocessable()
+            ->assertJsonValidationErrors(['destino', 'remetente_id', 'destinatario_id']);
+        $this->postJson('/api/etapas', ['frete_id' => 9999, 'descricao' => 'X', 'tipo_etapa' => 'INVALIDO'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['frete_id', 'tipo_etapa']);
+    }
+    public function test_404_em_recursos_inexistentes(): void
+    {
+        $this->getJson('/api/clientes/9999')->assertNotFound();
+        $this->getJson('/api/fretes/9999')->assertNotFound();
+        $this->getJson('/api/etapas/9999')->assertNotFound();
+    }
+    public function test_listagens_paginadas_e_ola(): void
+    {
+        \App\Models\Frete::factory()->count(3)->create();
+        $this->getJson('/api/fretes')->assertOk()->assertJsonCount(3, 'data.data')
+            ->assertJsonPath('data.total', 3);
+        $this->getJson('/api/ola')->assertOk()->assertJsonPath('message', 'Ola mundo');
+    }
+    public function test_telas_publicas_rastreamento_e_historico(): void
+    {
+        $cliente = Cliente::factory()->create(['telefone' => '15999990009']);
+        $frete = \App\Models\Frete::factory()->create(['codigo_rastreio' => 'WXYZ9876', 'remetente_id' => $cliente->id]);
+        $this->get('/rastreamento?codigo_rastreio=WXYZ9876')->assertOk()->assertSee('WXYZ9876');
+        $this->get('/historico?telefone=15999990009')->assertOk();
+        $this->get('/rastreamento?codigo_rastreio=NAOEXISTE')->assertRedirect();
+    }
 }
