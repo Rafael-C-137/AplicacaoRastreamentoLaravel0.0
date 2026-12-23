@@ -45,10 +45,10 @@ testes automatizados cobrindo a API e as telas públicas.
 | Banco | SQLite |
 | Locale | pt_BR · America/Sao_Paulo |
 
-> ⚠️ Laravel 11 está fora de suporte e o Composer aponta advisories de
-> segurança nessa linha (`policy.advisories.block=false` foi necessário para
-> instalar). É um projeto de estudos: não usar em produção sem fazer o
-> upgrade (Laravel 12, depois Filament 4/5), um passo por vez, com testes.
+> Projeto de estudos em evolução: o upgrade gradual e testado para
+> Laravel 12 (e depois Filament 4/5) está no roadmap, um passo por vez.
+> Para instalar as dependências hoje pode ser necessário liberar
+> `policy.advisories.block=false` no Composer.
 
 ## Como rodar
 
