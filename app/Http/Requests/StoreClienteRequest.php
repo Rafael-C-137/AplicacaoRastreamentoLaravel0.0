@@ -23,7 +23,7 @@ class StoreClienteRequest extends FormRequest
     {
         return [
             'nome' => ['required', 'string', 'max:255'],
-            'telefone' => ['required', 'string', 'regex:/^\d+$/', 'unique:clientes, telefone']
+            'telefone' => ['required', 'string', 'regex:/^\d+$/', 'unique:clientes,telefone']
         ];
     }
 }
