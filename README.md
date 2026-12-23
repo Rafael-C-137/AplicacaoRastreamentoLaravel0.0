@@ -10,20 +10,6 @@ O projeto nasceu como estudo a partir do curso de Laravel da TreinaWeb e
 vem sendo evoluído com identidade e funcionalidades próprias: API REST
 completa, painel enriquecido, testes automatizados e documentação.
 
-## Telas do projeto
-
-![Tela inicial de rastreamento](docs/screenshots/home-rastreamento.png)
-*Tela inicial: consulta por código de rastreamento ou histórico pelo telefone do cliente.*
-
-![Resultado do rastreamento](docs/screenshots/rastreamento-publico.png)
-*Rastreamento público: status atual com cor por estado e etapas do frete.*
-
-![Painel administrativo — lista de fretes](docs/screenshots/painel-lista-fretes.png)
-*Painel Filament: fretes com status colorido, contagem de etapas e busca.*
-
-![Painel administrativo — edição de frete e etapas](docs/screenshots/painel-editar-frete-etapas.png)
-*Edição do frete com a relação de etapas: criar uma etapa atualiza o status.*
-
 ## O que o projeto demonstra
 
 - **API REST** com `apiResource` (CRUD completo), Form Requests de validação,
