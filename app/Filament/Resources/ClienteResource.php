@@ -25,7 +25,9 @@ class ClienteResource extends Resource
         return $table->columns([
                 Tables\Columns\TextColumn::make('id')->sortable(),
                 Tables\Columns\TextColumn::make('nome')->searchable()->sortable(),
-                Tables\Columns\TextColumn::make('telefone')->searchable(),
+                Tables\Columns\TextColumn::make('telefone')->searchable()->copyable(),
+                Tables\Columns\TextColumn::make('enviados_count')->label('Enviados')->counts('enviados')->sortable(),
+                Tables\Columns\TextColumn::make('recebidos_count')->label('Recebidos')->counts('recebidos')->sortable(),
                 Tables\Columns\TextColumn::make('created_at')->dateTime('d/m/Y H:i')->sortable(),
             ])
             ->actions([Tables\Actions\ViewAction::make(), Tables\Actions\EditAction::make()])

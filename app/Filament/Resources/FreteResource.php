@@ -24,7 +24,7 @@ class FreteResource extends Resource
                 ->unique(ignoreRecord: true)
                 ->default(fn () => Helpers::geraCodigoRastreioUnico()),
             Forms\Components\Select::make('status')->required()
-                ->options(collect(FreteStatus::cases())->mapWithKeys(fn ($c) => [$c->value => $c->value]))
+                ->options(FreteStatus::options())
                 ->default(FreteStatus::EM_TRANSITO->value),
             Forms\Components\Select::make('remetente_id')->label('Remetente')->relationship('remetente','nome')->searchable()->preload()->required(),
             Forms\Components\Select::make('destinatario_id')->label('Destinatário')->relationship('destinatario','nome')->searchable()->preload()->required(),
@@ -37,11 +37,15 @@ class FreteResource extends Resource
                 Tables\Columns\TextColumn::make('origem')->searchable(),
                 Tables\Columns\TextColumn::make('destino')->searchable(),
                 Tables\Columns\TextColumn::make('status')->badge()
-                    ->formatStateUsing(fn ($state) => $state instanceof FreteStatus ? $state->value : $state),
+                    ->formatStateUsing(fn ($state) => $state instanceof FreteStatus ? $state->value : $state)
+                    ->color(fn ($state) => $state instanceof FreteStatus ? $state->corFilament() : 'gray'),
+                Tables\Columns\TextColumn::make('etapas_count')->label('Etapas')->counts('etapas')->sortable(),
                 Tables\Columns\TextColumn::make('remetente.nome')->label('Remetente')->searchable(),
                 Tables\Columns\TextColumn::make('destinatario.nome')->label('Destinatário')->searchable(),
                 Tables\Columns\TextColumn::make('created_at')->dateTime('d/m/Y H:i')->sortable(),
             ])
+            ->filters([Tables\Filters\SelectFilter::make('status')->options(FreteStatus::options())])
+            ->defaultSort('created_at', 'desc')
             ->actions([Tables\Actions\ViewAction::make(), Tables\Actions\EditAction::make()])
             ->bulkActions([Tables\Actions\BulkActionGroup::make([Tables\Actions\DeleteBulkAction::make()])]);
     }
