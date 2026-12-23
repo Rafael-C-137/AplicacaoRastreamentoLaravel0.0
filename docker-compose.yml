@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    container_name: rastreamento-laravel
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    ports:
+      - "8000:8000"
+    environment:
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: sqlite
+    command: php artisan serve --host=0.0.0.0 --port=8000
