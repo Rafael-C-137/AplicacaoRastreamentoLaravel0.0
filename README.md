@@ -1,8 +1,23 @@
 # Aplicação de Rastreamento de Fretes
 
-Projeto de estudos (curso TreinaWeb — Laravel Pro) de rastreamento de fretes:
-cadastro de clientes, fretes e etapas, API REST, tela pública de rastreamento/
-histórico e painel administrativo com Filament.
+Projeto de estudos (curso TreinaWeb — Laravel Pro) de rastreamento de fretes,
+finalizado e mantido como **referência de API REST em Laravel**: cadastro de
+clientes, fretes e etapas, API completa com validação e testes automatizados,
+tela pública de rastreamento/histórico e painel administrativo com Filament.
+
+O que ele demonstra:
+
+- **API REST** com `apiResource` (CRUD completo), Form Requests de validação,
+  respostas JSON padronizadas (`{message, data}`), paginação e códigos HTTP
+  corretos (201 na criação, 404, 422 em validação/regra de negócio).
+- **Regra de negócio** no domínio: código de rastreio único gerado na criação,
+  status do frete (`Enum` tipado) atualizado pelas etapas e bloqueio de novas
+  etapas após a entrega.
+- **Painel administrativo** Filament 3 com Resources, filtros, badges de
+  status, contadores e relação frete → etapas.
+- **Testes automatizados** (PHPUnit, `RefreshDatabase`, factories) cobrindo
+  CRUD, validação, 404, paginação, rastreamento e telas públicas.
+- **Ambiente reproduzível** com Docker e coleção Postman pronta para importar.
 
 ## Stack (versões da aula)
 
@@ -76,7 +91,30 @@ Base: `/api` · Respostas JSON no formato `{ "message": ..., "data": ... }`
 `tipo_etapa`: `EM_TRANSITO`, `SAIU_PARA_ENTREGA` ou `ENTREGUE` — criar a etapa
 atualiza o status do frete; frete entregue não aceita novas etapas (422).
 
-Coleção Postman pronta em [`docs/postman-collection.json`](docs/postman-collection.json).
+Coleção Postman completa (todos os endpoints, agrupados por recurso, com
+variável `base_url`) em [`docs/postman-collection.json`](docs/postman-collection.json)
+— importar no Postman/Insomnia e ajustar `base_url` se necessário.
+
+Exemplo de resposta (criação, `201`):
+
+```json
+{
+  "message": "Frete criado com sucesso.",
+  "data": {
+    "id": 1,
+    "origem": "Sorocaba - SP",
+    "destino": "Campinas - SP",
+    "codigo_rastreio": "DEMO1234",
+    "status": "Em Trânsito",
+    "remetente_id": 1,
+    "destinatario_id": 2
+  }
+}
+```
+
+Erros seguem o padrão do Laravel: validação retorna `422` com `errors` por
+campo; recurso inexistente retorna `404`; adicionar etapa a frete entregue
+retorna `422` com `message` explicando a regra.
 
 Exemplos com cURL:
 
@@ -97,9 +135,12 @@ de etapas) e **Etapas**.
 php artisan test
 ```
 
-Cobertura atual: CRUD de clientes, validação, criação de frete com código/
-status, etapa atualizando status e bloqueio pós-entrega, rastreamento por
-código/404, home e login do painel.
+Cobertura atual (**14 testes, 55 assertions**): CRUD completo de clientes,
+fretes e etapas; validação (campos obrigatórios, telefone único, referências
+inexistentes, `tipo_etapa` inválido); 404 em recursos inexistentes; listagens
+paginadas; criação de frete com código/status inicial; etapa atualizando o
+status e bloqueio pós-entrega; rastreamento por código/404; telas públicas
+(home, rastreamento, histórico) e login do painel.
 
 ## Estrutura do domínio
 
@@ -111,9 +152,9 @@ código/404, home e login do painel.
 
 ## Próximos passos
 
-1. Seguir as aulas restantes sobre esta base (versões alinhadas).
-2. Upgrade gradual e testado: Laravel 11 → 12, depois Filament 3 → 4 → 5.
-3. Autenticação na API (ex.: Sanctum) antes de expor publicamente.
+1. Upgrade gradual e testado: Laravel 11 → 12, depois Filament 3 → 4 → 5.
+2. Autenticação na API (ex.: Sanctum) antes de expor publicamente.
+3. Publicar uma demo (deploy) e linkar aqui, com o painel em modo leitura.
 
 ## Padrão de commits
 
