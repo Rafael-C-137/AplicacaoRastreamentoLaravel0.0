@@ -6,6 +6,10 @@ cadastro de clientes, fretes e etapas de entrega, tela pública de
 rastreamento por código e histórico por telefone, painel administrativo e
 testes automatizados cobrindo a API e as telas públicas.
 
+O projeto nasceu como estudo a partir do curso de Laravel da TreinaWeb e
+vem sendo evoluído com identidade e funcionalidades próprias: API REST
+completa, painel enriquecido, testes automatizados e documentação.
+
 ## Telas do projeto
 
 ![Tela inicial de rastreamento](docs/screenshots/home-rastreamento.png)
@@ -168,10 +172,14 @@ status e bloqueio pós-entrega; rastreamento por código/404; telas públicas
 
 ## Próximos passos
 
-1. Upgrade gradual e testado: Laravel 11 → 12, depois Filament 3 → 4 → 5.
+1. Evolução contínua da stack: upgrade gradual e testado do Laravel
+   (11 → 12) e do Filament (3 → 4 → 5), acompanhando as versões atuais
+   do ecossistema, um passo por vez e com a suíte de testes verde.
 2. Campo de novo status também no menu Etapas do painel.
 3. Remover a marca do topo das telas públicas e identidade visual própria.
-4. Autenticação na API (ex.: Sanctum) antes de expor publicamente.
+4. Tokenização e validação da API: autenticação por token nos endpoints
+   de escrita, antes de expor publicamente. A abordagem está em avaliação,
+   com Laravel Sanctum como opção provável.
 5. Publicar uma demo (deploy) e linkar aqui, com o painel em modo leitura.
 
 ## Padrão de commits
