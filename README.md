@@ -1,62 +1,188 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aplicação de Rastreamento de Fretes
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicação web de rastreamento de fretes construída com **Laravel** e
+**Filament**, mantida como projeto de estudos e **referência de API REST**:
+cadastro de clientes, fretes e etapas de entrega, tela pública de
+rastreamento por código e histórico por telefone, painel administrativo e
+testes automatizados cobrindo a API e as telas públicas.
 
-## About Laravel
+## Telas do projeto
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Tela inicial de rastreamento](docs/screenshots/home-rastreamento.png)
+*Tela inicial: consulta por código de rastreamento ou histórico pelo telefone do cliente.*
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+![Resultado do rastreamento](docs/screenshots/rastreamento-publico.png)
+*Rastreamento público: status atual com cor por estado e etapas do frete.*
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+![Painel administrativo — lista de fretes](docs/screenshots/painel-lista-fretes.png)
+*Painel Filament: fretes com status colorido, contagem de etapas e busca.*
 
-## Learning Laravel
+![Painel administrativo — edição de frete e etapas](docs/screenshots/painel-editar-frete-etapas.png)
+*Edição do frete com a relação de etapas: criar uma etapa atualiza o status.*
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## O que o projeto demonstra
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **API REST** com `apiResource` (CRUD completo), Form Requests de validação,
+  respostas JSON padronizadas (`{message, data}`), paginação e códigos HTTP
+  corretos (201 na criação, 404, 422 em validação/regra de negócio).
+- **Regra de negócio** no domínio: código de rastreio único gerado na criação,
+  status do frete (`Enum` tipado) atualizado pelas etapas e bloqueio de novas
+  etapas após a entrega.
+- **Painel administrativo** Filament 3 com Resources, filtros, badges de
+  status, contadores e relação frete → etapas.
+- **Testes automatizados** (PHPUnit, `RefreshDatabase`, factories) cobrindo
+  CRUD, validação, 404, paginação, rastreamento e telas públicas.
+- **Ambiente reproduzível** com Docker e coleção Postman pronta para importar.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Stack
 
-## Laravel Sponsors
+| Item | Versão |
+|---|---|
+| PHP | ^8.2 (container usa 8.3, com extensão `intl`) |
+| Laravel | ^11.31 (instalado: 11.57.2) |
+| Filament | ^3.2 (instalado: 3.3.62) |
+| Vite / Tailwind CSS | ^6.0 / ^3.4.13 |
+| Banco | SQLite |
+| Locale | pt_BR · America/Sao_Paulo |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+> ⚠️ Laravel 11 está fora de suporte e o Composer aponta advisories de
+> segurança nessa linha (`policy.advisories.block=false` foi necessário para
+> instalar). É um projeto de estudos: não usar em produção sem fazer o
+> upgrade (Laravel 12, depois Filament 4/5), um passo por vez, com testes.
 
-### Premium Partners
+## Como rodar
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Com Docker (recomendado)
 
-## Contributing
+```bash
+docker compose up --build -d
+docker compose exec app composer install
+docker compose exec app cp .env.example .env
+docker compose exec app php artisan key:generate
+docker compose exec app touch database/database.sqlite
+docker compose exec app php artisan migrate --seed
+docker compose exec app npm install && docker compose exec app npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+App em http://localhost:8000 · Painel em http://localhost:8000/admin
 
-## Code of Conduct
+Para parar: `docker compose stop`. Mudança só de código PHP/Blade não exige
+rebuild — basta atualizar os arquivos; rebuild
+(`docker compose up -d --build`) só quando o `Dockerfile` muda.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Sem Docker (PHP 8.2+, Composer, Node)
 
-## Security Vulnerabilities
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed
+npm install && npm run build
+php artisan serve
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Acesso de demonstração (seed)
 
-## License
+- Painel: `admin@rastreamento.test` / `password` (trocar antes de qualquer uso real)
+- Frete demo: código de rastreio `DEMO1234`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# AplicacaoRastreamentoLaravel0.0
+## API REST
+
+Base: `/api` · Respostas JSON no formato `{ "message": ..., "data": ... }`
+(listagens paginadas em `data.data`).
+
+| Método | Rota | Descrição |
+|---|---|---|
+| GET | `/api/ola` | Healthcheck simples |
+| GET/POST | `/api/clientes` | Listar / criar cliente (`nome`, `telefone` só números, único) |
+| GET/PUT/PATCH/DELETE | `/api/clientes/{id}` | Detalhe (com enviados/recebidos) / atualizar / remover |
+| GET/POST | `/api/fretes` | Listar / criar frete (gera `codigo_rastreio` e status inicial) |
+| GET/PUT/PATCH/DELETE | `/api/fretes/{id}` | Detalhe (com etapas) / atualizar / remover |
+| GET/POST | `/api/etapas` | Listar / criar etapa (`frete_id`, `descricao`, `tipo_etapa`) |
+| GET/PUT/PATCH/DELETE | `/api/etapas/{id}` | Detalhe / atualizar / remover |
+| GET | `/api/rastreamento/{codigo}` | Rastrear frete pelo código (404 se não existir) |
+
+`tipo_etapa`: `EM_TRANSITO`, `SAIU_PARA_ENTREGA` ou `ENTREGUE` — criar a etapa
+atualiza o status do frete; frete entregue não aceita novas etapas (422).
+
+Coleção Postman completa (todos os endpoints, agrupados por recurso, com
+variável `base_url`) em [`docs/postman-collection.json`](docs/postman-collection.json)
+— importar no Postman/Insomnia e ajustar `base_url` se necessário.
+
+Exemplo de resposta (criação, `201`):
+
+```json
+{
+  "message": "Frete criado com sucesso.",
+  "data": {
+    "id": 1,
+    "origem": "Sorocaba - SP",
+    "destino": "Campinas - SP",
+    "codigo_rastreio": "DEMO1234",
+    "status": "Em Trânsito",
+    "remetente_id": 1,
+    "destinatario_id": 2
+  }
+}
+```
+
+Erros seguem o padrão do Laravel: validação retorna `422` com `errors` por
+campo; recurso inexistente retorna `404`; adicionar etapa a frete entregue
+retorna `422` com `message` explicando a regra.
+
+Exemplos com cURL:
+
+```bash
+curl -X POST http://localhost:8000/api/clientes -H "Content-Type: application/json" \
+  -d '{"nome":"Ana Silva","telefone":"15999990003"}'
+curl http://localhost:8000/api/rastreamento/DEMO1234
+```
+
+## Painel administrativo
+
+Filament 3 em `/admin`, com Resources de **Clientes**, **Fretes** (com relação
+de etapas — criar etapa atualiza o status do frete) e **Etapas**, filtro por
+status, badges coloridos e contadores.
+
+## Testes
+
+```bash
+php artisan test
+```
+
+Cobertura atual (**14 testes, 55 assertions**): CRUD completo de clientes,
+fretes e etapas; validação (campos obrigatórios, telefone único, referências
+inexistentes, `tipo_etapa` inválido); 404 em recursos inexistentes; listagens
+paginadas; criação de frete com código/status inicial; etapa atualizando o
+status e bloqueio pós-entrega; rastreamento por código/404; telas públicas
+(home, rastreamento, histórico) e login do painel.
+
+## Estrutura do domínio
+
+- `Cliente` — nome/telefone; `enviados()` e `recebidos()` (fretes)
+- `Frete` — origem/destino, `codigo_rastreio` único, status (`App\Enums\FreteStatus`),
+  remetente/destinatário, `etapas()`
+- `Etapa` — descrição e vínculo com o frete
+- `App\Helpers::geraCodigoRastreioUnico()` — código de 8 caracteres único
+
+## Próximos passos
+
+1. Upgrade gradual e testado: Laravel 11 → 12, depois Filament 3 → 4 → 5.
+2. Campo de novo status também no menu Etapas do painel.
+3. Remover a marca do topo das telas públicas e identidade visual própria.
+4. Autenticação na API (ex.: Sanctum) antes de expor publicamente.
+5. Publicar uma demo (deploy) e linkar aqui, com o painel em modo leitura.
+
+## Padrão de commits
+
+Este projeto segue **Conventional Commits**, o padrão usado por empresas:
+`tipo(escopo): descrição clara no imperativo`.
+
+- Tipos: `feat` (funcionalidade), `fix` (correção), `chore` (manutenção/infra),
+  `test` (testes), `docs` (documentação) e `refactor` (refatoração sem mudar comportamento).
+- Escopo opcional indicando a área: `api`, `admin`, `container`, `deps`, `readme`.
+- Exemplos: `feat(api): adiciona rastreamento por código`,
+  `fix(admin): corrige resource de clientes`, `test(api): cobre bloqueio pós-entrega`.
+- Commits pequenos e separados por assunto; antes de subir cada um, rodar
+  `php artisan test` e só seguir para o próximo com tudo verde.

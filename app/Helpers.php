@@ -1,21 +1,16 @@
 <?php
-
-    namespace App;
-
-    use App\Models\Frete;
-    use Illuminate\Support\Str;
-
-    class Helpers
+namespace App;
+use App\Models\Frete;
+use Illuminate\Support\Str;
+class Helpers
+{
+    public static function geraCodigoRastreioUnico(): string
     {
-        static public function geraCodigoRastrioUnico(): string 
-        {
-            do {
-                $codigo = Str::upper(Str::random(8));
-                
-                $existeFreteComEsseCodigo = Frete::where('codigo_rastrio', $codigo)->exists();
-            } while($existeFreteComEsseCodigo);
-
-            return $codigo;
-        }
+        do {
+            $codigo = Str::upper(Str::random(8));
+        } while (Frete::where('codigo_rastreio', $codigo)->exists());
+        return $codigo;
     }
-?>
+    /** @deprecated Use geraCodigoRastreioUnico() */
+    public static function geraCodigoRastrioUnico(): string { return self::geraCodigoRastreioUnico(); }
+}

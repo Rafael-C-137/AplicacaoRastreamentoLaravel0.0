@@ -1,14 +1,10 @@
 <?php
-
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\EtapaController;
 use App\Http\Controllers\FreteController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/ola', function(){
-    return "Ola mundo";
-});
-
-Route::post('/clientes', [ClienteController::class, 'store']);
-Route::post('/fretes', [FreteController::class, 'store']);
-Route::post('/etapas', [EtapaController::class, 'store']);
+Route::get('/ola', fn () => response()->json(['message' => 'Ola mundo']));
+Route::get('/rastreamento/{codigo}', [FreteController::class, 'rastreamento']);
+Route::apiResource('clientes', ClienteController::class);
+Route::apiResource('fretes', FreteController::class);
+Route::apiResource('etapas', EtapaController::class);

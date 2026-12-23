@@ -17,6 +17,22 @@ enum FreteStatus: string
         };
     }
 
+    /** Opções para selects/filtros: valor => rótulo. */
+    public static function options(): array
+    {
+        return collect(self::cases())->mapWithKeys(fn (self $case) => [$case->value => $case->value])->all();
+    }
+
+    /** Cor do badge no painel Filament. */
+    public function corFilament(): string
+    {
+        return match ($this) {
+            self::EM_TRANSITO => 'warning',
+            self::SAIU_PARA_ENTREGA => 'info',
+            self::ENTREGUE => 'success',
+        };
+    }
+
     public static function fromName(string $name): ?FreteStatus
     {
         foreach (FreteStatus::cases() as $case) {
