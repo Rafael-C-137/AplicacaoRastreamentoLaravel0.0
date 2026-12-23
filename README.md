@@ -170,7 +170,7 @@ status e bloqueio pós-entrega; rastreamento por código/404; telas públicas
 
 ## Padrão de commits
 
-Este projeto segue **Conventional Commits**, o padrão usado por empresas:
+Este projeto segue **Conventional Commits**:
 `tipo(escopo): descrição clara no imperativo`.
 
 - Tipos: `feat` (funcionalidade), `fix` (correção), `chore` (manutenção/infra),
